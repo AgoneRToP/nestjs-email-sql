@@ -18,12 +18,10 @@ export class AuthController {
     try {
       await this.service.register(payload, res);
       
-      // После успешной регистрации рендерим ту же страницу, но с сообщением
       return res.render('register', { 
         success: 'Регистрация успешна! Проверьте почту для активации.' 
       });
     } catch (error: any) {
-      // Перехватываем ошибки (например, ConflictException) и выводим в HBS
       return res.render('register', { 
         error: error.message || 'Ошибка регистрации',
         email: payload.email,
@@ -43,12 +41,8 @@ export class AuthController {
     try {
       const user: any = await this.service.login(payload, res);
       
-      // В куки токены уже легли внутри сервиса. 
-      // Вместо отправки JSON выводим HTML или делаем редирект на главную:
       return res.send(`<h1>Добро пожаловать, ${user.email}! Вы успешно вошли.</h1>`);
-      // Или: return res.redirect('/dashboard');
     } catch (error: any) {
-      // Перехватываем NotFoundException или ConflictException
       return res.render('login', { 
         error: error.message || 'Неверный email или пароль',
         email: payload.email 

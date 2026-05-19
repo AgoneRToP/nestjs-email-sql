@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { validate } from './core/config/env-validation';
 import { SequelizeModule } from '@nestjs/sequelize';
+import { AuthModule } from './modules/auth/auth.module';
 
 @Module({
   imports: [
@@ -24,6 +25,7 @@ import { SequelizeModule } from '@nestjs/sequelize';
       autoLoadModels: true,
       // synchronize: true,
     }),
+    AuthModule
   ],
 })
 export class AppModule {}
